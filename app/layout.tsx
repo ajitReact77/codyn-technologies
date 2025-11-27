@@ -352,6 +352,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
+        <script src={`${widgetApiUrl}/widget.js?businessId=${businessId}&apiUrl=${widgetApiUrl}`} async></script>
       </body>
     </html>
   )
