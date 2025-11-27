@@ -271,8 +271,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const widgetApiUrl = process.env.NEXT_PUBLIC_SITE_URL
-  const businessId = process.env.BUSINESS_ID
   return (
     <html lang="en" className={`${inter.variable} dark`}>
       <head>
@@ -352,7 +350,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
-        <script src={`${widgetApiUrl}/widget.js?businessId=${businessId}&apiUrl=${widgetApiUrl}`} async></script>
+        <script src="https://www.kwicklingo.com/widget.js?businessId=business_1764014720314_4yaj42knp&apiUrl=https://www.kwicklingo.com" async></script>
       </body>
     </html>
   )
