@@ -11,11 +11,11 @@ interface TeamSparklesProps {
 export default function TeamSparkles({ title, subtitle, className = "" }: TeamSparklesProps) {
   return (
     <div className={`w-full bg-black flex flex-col items-center justify-center overflow-hidden rounded-md relative ${className}`}>
-      <h1 className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-20">
+      <h1 className="md:text-7xl text-3xl  font-bold text-center text-white relative z-20">
         {title}
       </h1>
       {subtitle && (
-        <p className="text-lg md:text-xl text-gray-300 text-center mt-4 relative z-20 max-w-2xl px-4">
+        <p className="text-lg  text-gray-300 text-center mt-4 relative z-20 max-w-2xl px-4">
           {subtitle}
         </p>
       )}

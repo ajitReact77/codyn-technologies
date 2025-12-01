@@ -96,7 +96,7 @@ export default function ServicesPage() {
   return (
     <div className="bg-black">
       {/* Spotlight Hero Section */}
-      <section className="relative flex min-h-[50vh] sm:min-h-[60vh] md:h-[40rem] w-full overflow-hidden bg-black/[0.96] antialiased md:items-center md:justify-center">
+      <section className="relative flex min-h-[70vh] sm:min-h-[60vh] md:h-[40rem] w-full overflow-hidden bg-black/[0.96] antialiased md:items-center md:justify-center">
         {/* Grid Background */}
         <div
           className="pointer-events-none absolute inset-0 [background-size:40px_40px] select-none [background-image:linear-gradient(to_right,#171717_1px,transparent_1px),linear-gradient(to_bottom,#171717_1px,transparent_1px)]"
@@ -104,7 +104,7 @@ export default function ServicesPage() {
 
         {/* Spotlight Effect */}
         <Spotlight
-          className="-top-40 left-0 md:-top-20 md:left-60"
+          className="-top-10 left-0 md:-top-16 md:left-40"
           fill="white"
         />
 
@@ -266,7 +266,7 @@ export default function ServicesPage() {
             </p>
           </AnimatedText>
           <AnimatedText delay={0.4}>
-            <Link href="/contact#consultation">
+            <Link href="https://meetings-na2.hubspot.com/merajsaurabh0000">
               <GlowButton 
                 variant="cyan" 
                 size="lg"

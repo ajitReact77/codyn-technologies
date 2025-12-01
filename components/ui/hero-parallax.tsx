@@ -55,7 +55,7 @@ export const HeroParallax = ({
   return (
     <div
       ref={ref}
-      className="h-[300vh] sm:h-[350vh] py-20 sm:py-32 md:py-40 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
+      className="h-[290vh] sm:h-[350vh] py-20 sm:py-32 md:py-40 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
     >
       <Header />
       <motion.div
@@ -101,11 +101,13 @@ export const HeroParallax = ({
 
 export const Header = () => {
   return (
-    <div className="max-w-7xl relative mx-auto py-16 sm:py-20 md:py-40 px-4 w-full left-0 top-0">
+    <div className="max-w-7xl relative mx-auto pt-64 md:pt-64 py-16 sm:py-20 md:py-40 px-4 w-full left-0 top-0">
       <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-center text-white relative z-10">
-        Portfolio
+        Our  <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
+              Portfolio
+            </span>
       </h1>
-      <p className="text-white text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed max-w-4xl mx-auto mt-4 font-medium drop-shadow-2xl relative z-10 px-4">
+      <p className="text-white text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed max-w-4xl mx-auto mt-4 font-medium drop-shadow-2xl relative z-10 px-4 py-4">
         Discover our collection of innovative projects that showcase our expertise in creating exceptional digital experiences.
       </p>
     </div>

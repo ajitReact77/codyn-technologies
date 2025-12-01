@@ -41,7 +41,7 @@ export function Header() {
 
   return (
     <motion.header
-      className="sticky top-0 w-full z-50"
+      className="absolute top-0 w-full z-50"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
@@ -49,23 +49,23 @@ export function Header() {
     >
       {/* Main Navigation */}
       <motion.nav 
-        className={`flex items-center justify-between px-6 py-4 backdrop-blur-2xl border-b border-white/5 relative z-50 transition-all duration-300 ${
-          isScrolled ? "bg-black/95" : "bg-black/80"
+        className={`flex items-center justify-between px-6 py-4  relative z-50 transition-all duration-300 ${
+          isScrolled ? "bg-black/95" : "bg-none"
         }`}
       >
         {/* Logo */}
         <Link href="/" className="flex items-center group">
           <motion.div
-            className="relative w-56 h-12"
+            className="relative w-24 md:w-56  "
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
                  <Image 
-                   src="/logo.svg" 
+                   src="/logo5.png" 
                    alt="Codyn Logo" 
-                   width={48} 
-                   height={48} 
-                   className="w-full h-full object-contain brightness-0 invert"
+                   width={94} 
+                   height={64} 
+                   className="w-full h-full object-contain mix-blend-normal "
                  />
           </motion.div>
         </Link>
@@ -78,18 +78,12 @@ export function Header() {
               href={item.href}
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                 isActive(item.href)
-                  ? "text-white"
+                  ? " bg-gradient-to-r from-cyan-400 to-cyan-500 bg-clip-text text-transparent"
                   : "text-white/70 hover:text-white"
               }`}
             >
               {item.name}
-              {isActive(item.href) && (
-                <motion.div
-                  className="absolute inset-0 bg-cyan-500/20 rounded-lg"
-                  layoutId="activeTab"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
-              )}
+            
             </Link>
           ))}
         </div>
@@ -161,17 +155,12 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 className={`relative text-neutral-50 text-sm hover:text-neutral-300 transition-colors duration-200 px-3 py-1 ${
-                  isActive(item.href) ? "text-white" : ""
+                  isActive(item.href) ? "bg-gradient-to-r from-cyan-400 to-cyan-500 bg-clip-text text-transparent" : ""
                 }`}
               >
+               
                 {item.name}
-                {isActive(item.href) && (
-                  <motion.div
-                    className="absolute inset-0 bg-white/10 rounded-lg"
-                    layoutId="floatingActiveTab"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
+                
               </Link>
             ))}
             
@@ -231,7 +220,7 @@ export function Header() {
                 className={`block px-4 py-3 text-lg font-medium rounded-lg transition-colors ${
                   isActive(item.href)
                     ? "text-white bg-cyan-500/20"
-                    : "text-white/70 hover:text-white hover:bg-cyan-500/10"
+                    : "text-white/70 hover:text-white"
                 }`}
                 onClick={closeMobileMenu}
               >

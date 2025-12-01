@@ -34,7 +34,7 @@ export default function AboutPage() {
         email: "ajit.kushwaha.work@gmail.com",
         linkedin: "https://linkedin.com/in/ajitreact",
       },
-      profile: "https://media.licdn.com/dms/image/v2/D4D03AQFIz0m9uBFIog/profile-displayphoto-shrink_100_100/B4DZeUU8CmGsAU-/0/1750540207046?e=1762992000&v=beta&t=B8pJHsm3zKCI_ZRKQIPmc6XaWaOr2IPlXhX104G6UEo",
+      profile: "/ajit.jpeg",
     },
  
   ]
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
   const stats = [
     { number: 5, suffix: "+", label: "Years Experience" },
-    { number: 150, suffix: "+", label: "Projects Completed" },
+    { number: 50, suffix: "+", label: "Projects Completed" },
     { number: 50, suffix: "+", label: "Happy Clients" },
     { number: 100, suffix: "%", label: "Client Satisfaction" },
   ]
@@ -76,8 +76,8 @@ export default function AboutPage() {
   return (
     <div className="bg-black">
       {/* Lamp Hero Section */}
-      <LampContainer className="min-h-[60vh] sm:min-h-screen  pt-40 ">
-        <div className="relative pt-80 z-[100] flex-col items-center justify-center ">
+      <LampContainer className="min-h-[60vh] sm:min-h-screen pt-32  md:pt-80 ">
+        <div className="relativ pt-96 md:pt-80  z-[100] flex-col items-center justify-center ">
 
           <motion.div
             initial={{ opacity: 0.5, y: 100 }}
@@ -89,21 +89,21 @@ export default function AboutPage() {
             }}
             className="mt-0 mb-8 text-center"
           >
-            <h1 className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-10">
+            <h1 className="md:text-7xl text-3xl lg:text-7xl font-bold text-center text-white relative z-10">
               About
             </h1>
-            <div className="w-44 h-24 rounded-xl flex items-center justify-center mx-auto mt-4 bg-black/20 backdrop-blur-sm border border-white/10 relative z-10">
+            <div className="w-44 rounded-xl flex items-center justify-center mx-auto mt-4 bg-black/20 backdrop-blur-sm border border-white/10 relative z-10">
               <Image 
-                src="/logo.svg" 
+                src="/logo4.png" 
                 alt="Codyn Logo" 
                 width={80} 
                 height={32} 
-                className="w-full h-full object-contain brightness-0 invert drop-shadow-2xl"
+                className="w-full h-full object-contain "
               />
             </div>
           </motion.div>
           <motion.p
-            className="text-white text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto mt-4 font-medium drop-shadow-2xl relative z-10"
+            className="text-white text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto mt-4 font-medium drop-shadow-2xl relative z-10 "
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
@@ -351,10 +351,10 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section id="team" className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 bg-black">
+      <section id="team" className="py-16 md:py-24  px-4 md:px-6 lg:px-12 bg-black">
         <div className="max-w-7xl mx-auto">
           {/* Team Sparkles Hero */}
-          <div className="mb-12 md:mb-16 lg:mb-20">
+          <div className="mb-12 ">
             <TeamSparkles 
               title="Meet Our Team"
               subtitle="Our diverse team of experts brings together years of experience in technology, design, and strategy to deliver exceptional results for our clients."
@@ -435,7 +435,7 @@ export default function AboutPage() {
             </p>
           </AnimatedText>
           <AnimatedText delay={0.4}>
-            <Link href="/contact#consultation">
+            <Link href="https://meetings-na2.hubspot.com/merajsaurabh0000">
               <GlowButton 
                 variant="cyan" 
                 size="lg"

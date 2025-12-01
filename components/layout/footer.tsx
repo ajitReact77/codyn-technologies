@@ -53,9 +53,9 @@ export function Footer() {
               viewport={{ once: true }}
             >
               <div className="flex items-center mb-6">
-                <div className="w-48 sm:w-64 md:w-80 lg:w-96 h-16 sm:h-20 md:h-24 relative bg-white backdrop-blur-xl border border-cyan-400/20 rounded-2xl p-2 sm:p-3 md:p-4">
+                <div className="w-48 sm:w-64 md:w-72 relative bg-cyan-500/5 backdrop-blur-xl border border-cyan-400/20 rounded-2xl ">
                   <Image 
-                    src="/logo.png" 
+                    src="/logo5.png" 
                     alt="Codyn Logo" 
                     width={96} 
                     height={64} 

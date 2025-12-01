@@ -38,7 +38,7 @@ export default function PortfolioPage() {
       github: "#",
     },
     {
-      title: "VISA Booking System",
+      title: "Visa Booking System",
       category: "Web Development",
       image: "/images/euro.png",
       description: "Complete VISA Booking System with Payment Integration and Booking Confirmation System",
@@ -68,12 +68,12 @@ export default function PortfolioPage() {
       github: "#",
     },
     {
-      title: "Video Chat App",
-      category: "Mobile Apps",
+      title: "Chat Widget system",
+      category: "Web Development",
       image: "/images/kwicklingo.png",
-      description: "",
+      description: "Real-time Chat Widget System for Websites and Applications",
       technologies: ["React Native", "Node.js", 'Agora' , 'Firebase',  ],
-      results: ["Instant Video Chat", "Instant Audio Chat", "Instant Text Chat"],
+      results: ["99.9% uptime", "Seamless integration", "Highly scalable","Real-time communication"],
       link: "https://kwicklingo.com",
       github: "#",
     },
@@ -112,7 +112,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Cyan Theme Projects Grid */}
-      <section className="py-16 md:py-20 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-black to-slate-900">
+      <section className="py-16  md:py-20 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-black to-slate-900">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
           <motion.div 
@@ -203,6 +203,7 @@ export default function PortfolioPage() {
             <GlowButton 
               variant="cyan" 
               size="lg" 
+              onClick={() => window.location.href = 'https://meetings-na2.hubspot.com/merajsaurabh0000'}
               className="!bg-cyan-500/20 !text-white backdrop-blur-xl border border-cyan-400/30 rounded-2xl font-semibold px-8 py-4 shadow-2xl hover:!bg-cyan-500/30 hover:border-cyan-400/50 transition-all duration-300"
             >
               Start Your Project
