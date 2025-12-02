@@ -2,14 +2,11 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowRight, ExternalLink, Github } from "lucide-react"
-import Image from "next/image"
 import { AnimatedText } from "@/components/eternity/animated-text"
-import { AnimatedCard } from "@/components/eternity/animated-card"
-import { MagneticButton } from "@/components/eternity/magnetic-button"
 import { PortfolioCard3D } from "@/components/ui/3d-card"
 import PortfolioHeroParallax from "@/components/portfolio-hero-parallax"
 import { GlowButton } from "@/components/ui/glow-button"
+import Link from "next/link"
 
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState("All")
@@ -44,7 +41,7 @@ export default function PortfolioPage() {
       description: "Complete VISA Booking System with Payment Integration and Booking Confirmation System",
       technologies: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS", "Shadcn UI"],
       results: ["200% brand recognition", "150% website engagement", "Award-winning design"],
-      link: "#",
+      link: "https://visa4.com",
       github: "#",
     },
     {
@@ -58,22 +55,23 @@ export default function PortfolioPage() {
       github: "#",
     },
     {
-      title: "Quick Commerce Pwa App",
+      title: "Gectngo",
       category: "Web Development",
-      image: "/images/quick.png",
-      description: "Complete Quick Commerce PWA APP with Payment Integration and Booking Confirmation System and Delivery System and Inventory Management System",
-      technologies: ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "Shadcn UI" , "Vercel" , "Supabase"],
-      results: [" 50% faster page load", "95% customer satisfaction"],
-      link: "#",
+      image: "/images/image.png",
+      description: "A fully responsive and modern NGO website built with a complete custom CMS. Through an intuitive admin panel, the NGO team can easily update content, manage images, publish events, and customize pages without any technical skills. The website delivers fast performance, clean UI, and a seamless user experience tailored to the organization's needs.",
+      technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
+      results: ["50% faster page load", "95% customer satisfaction"],
+      link: "https://gectngo.org",
       github: "#",
     },
+
     {
       title: "Chat Widget system",
       category: "Web Development",
       image: "/images/kwicklingo.png",
       description: "Real-time Chat Widget System for Websites and Applications",
-      technologies: ["React Native", "Node.js", 'Agora' , 'Firebase',  ],
-      results: ["99.9% uptime", "Seamless integration", "Highly scalable","Real-time communication"],
+      technologies: ["React Native", "Node.js", 'Agora', 'Firebase',],
+      results: ["99.9% uptime", "Seamless integration", "Highly scalable", "Real-time communication"],
       link: "https://kwicklingo.com",
       github: "#",
     },
@@ -98,11 +96,10 @@ export default function PortfolioPage() {
                 variant="cyan"
                 size="md"
                 showArrow={false}
-                className={`px-6 py-3 rounded-2xl font-medium transition-all duration-300 backdrop-blur-xl ${
-                  activeFilter === filter 
-                    ? "bg-cyan-500/20 border border-cyan-400/30 text-white shadow-2xl" 
-                    : "bg-cyan-500/5 border border-cyan-400/10 text-white/70 hover:bg-cyan-500/10 hover:text-white hover:border-cyan-400/20"
-                }`}
+                className={`px-6 py-3 rounded-2xl font-medium transition-all duration-300 backdrop-blur-xl ${activeFilter === filter
+                  ? "bg-cyan-500/20 border border-cyan-400/30 text-white shadow-2xl"
+                  : "bg-cyan-500/5 border border-cyan-400/10 text-white/70 hover:bg-cyan-500/10 hover:text-white hover:border-cyan-400/20"
+                  }`}
               >
                 {filter}
               </GlowButton>
@@ -115,27 +112,27 @@ export default function PortfolioPage() {
       <section className="py-16  md:py-20 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-black to-slate-900">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
-          <motion.div 
+          <motion.div
             className="absolute top-20 right-20 w-80 h-80 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, 80, 0],
               y: [0, -50, 0],
               scale: [1, 1.2, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 25,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut"
             }}
           />
-          <motion.div 
+          <motion.div
             className="absolute bottom-20 left-20 w-64 h-64 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, -60, 0],
               y: [0, 40, 0],
               scale: [1, 0.8, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 28,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut",
@@ -155,14 +152,20 @@ export default function PortfolioPage() {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <PortfolioCard3D
-                  title={project.title}
-                  category={project.category}
-                  description={project.description}
-                  image={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  className="h-full"
-                />
+                <Link
+                  href={project.link}
+                  rel="noopener noreferrer"
+                >
+                  <PortfolioCard3D
+                    title={project.title}
+                    category={project.category}
+                    description={project.description}
+                    image={project.image || "/placeholder.svg"}
+                    alt={project.title}
+                    className="h-full"
+                  />
+                </Link>
+
               </motion.div>
             ))}
           </motion.div>
@@ -173,21 +176,21 @@ export default function PortfolioPage() {
       <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-slate-900 to-black">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
-          <motion.div 
+          <motion.div
             className="absolute top-1/3 right-1/3 w-80 h-80 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, -40, 0],
               y: [0, 30, 0],
               scale: [1, 0.9, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 18,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut"
             }}
           />
         </motion.div>
-        
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <AnimatedText>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 md:mb-8">
@@ -200,9 +203,9 @@ export default function PortfolioPage() {
             </p>
           </AnimatedText>
           <AnimatedText delay={0.4}>
-            <GlowButton 
-              variant="cyan" 
-              size="lg" 
+            <GlowButton
+              variant="cyan"
+              size="lg"
               onClick={() => window.location.href = 'https://meetings-na2.hubspot.com/merajsaurabh0000'}
               className="!bg-cyan-500/20 !text-white backdrop-blur-xl border border-cyan-400/30 rounded-2xl font-semibold px-8 py-4 shadow-2xl hover:!bg-cyan-500/30 hover:border-cyan-400/50 transition-all duration-300"
             >
