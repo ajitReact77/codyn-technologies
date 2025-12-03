@@ -41,9 +41,9 @@ export function Footer() {
   ]
 
   return (
-    <footer className="bg-black border-t border-white/5 py-20 px-6 lg:px-12" role="contentinfo">
+    <footer className="bg-black border-t border-white/5  px-6 lg:px-12" role="contentinfo">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 py-8">
           {/* Company Info */}
           <div className="lg:col-span-1">
             <motion.div
@@ -53,13 +53,13 @@ export function Footer() {
               viewport={{ once: true }}
             >
               <div className="flex items-center mb-6">
-                <div className="w-48 sm:w-64 md:w-72 relative bg-cyan-500/5 backdrop-blur-xl border border-cyan-400/20 rounded-2xl ">
-                  <Image 
-                    src="/logo5.png" 
-                    alt="Codyn Logo" 
-                    width={96} 
-                    height={64} 
-                    className="w-full h-full object-contain"
+                <div className="w-48 sm:w-64 md:w-72 relative bg-cyan-500/5 backdrop-blur-xl border border-cyan-400/20 rounded-3xl ">
+                  <Image
+                    src="/logo7.png"
+                    alt="Codyn Logo"
+                    width={96}
+                    height={64}
+                    className="w-full h-full object-contain rounded-2xl"
                   />
                 </div>
               </div>
@@ -107,12 +107,16 @@ export function Footer() {
               <ul className="space-y-4">
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
-                    <Link
-                      href={link.href}
-                      className="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
-                    >
-                      {link.name}
-                    </Link>
+                    {section.title === "Contact Info" && link.href === "#" ? (
+                      <span className="text-gray-400 text-sm">{link.name}</span>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
+                      >
+                        {link.name}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -122,7 +126,7 @@ export function Footer() {
 
         {/* Bottom Section */}
         <motion.div
-          className="mt-16 pt-8 border-t border-white/5"
+          className="pt-8 border-t border-white/5"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}

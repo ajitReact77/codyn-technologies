@@ -92,7 +92,7 @@ export default function AboutPage() {
             <h1 className="md:text-7xl text-3xl lg:text-7xl font-bold text-center text-white relative z-10">
               About
             </h1>
-            <div className="w-44 rounded-xl flex items-center justify-center mx-auto mt-4 bg-black/20 backdrop-blur-sm border border-white/10 relative z-10">
+            {/* <div className="w-44 rounded-xl flex items-center justify-center mx-auto mt-4 bg-black/20 backdrop-blur-sm border border-white/10 relative z-10">
               <Image 
                 src="/logo4.png" 
                 alt="Codyn Logo" 
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 height={32} 
                 className="w-full h-full object-contain "
               />
-            </div>
+            </div> */}
           </motion.div>
           <motion.p
             className="text-white text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto mt-4 font-medium drop-shadow-2xl relative z-10 "

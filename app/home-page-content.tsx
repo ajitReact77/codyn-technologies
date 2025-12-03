@@ -30,7 +30,6 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { ThreeDMarquee } from "@/components/ui/3d-marquee"
-import { Testimonial3DMarquee } from "@/components/ui/testimonial-3d-marquee"
 import { Highlight } from "@/components/ui/hero-highlight"
 import { TypewriterEffectSmooth } from "@/components/ui/typewriter-effect"
 import { CardSpotlight } from "@/components/ui/card-spotlight"
@@ -39,7 +38,7 @@ import { CometCard } from "@/components/ui/comet-card"
 import { GlowButton } from "@/components/ui/glow-button"
 
 // Animated counter component
-const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number }) => {
+const AnimatedCounter = ({ end, duration = 8 }: { end: number; duration?: number }) => {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -48,11 +47,19 @@ const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1)
+      const runtime = timestamp - startTime
+      const relativeProgress = runtime / (duration * 2000)
 
-      setCount(Math.floor(progress * end))
+      // 1. Ensure we don't go over 1
+      const timeProgress = Math.min(relativeProgress, 1)
 
-      if (progress < 1) {
+      // 2. Apply "Ease Out" (Fast start, slow end)
+      // This formula converts linear 0-1 into a curve
+      const easeProgress = 1 - Math.pow(1 - timeProgress, 3)
+
+      setCount(Math.floor(easeProgress * end))
+
+      if (timeProgress < 1) {
         animationFrame = requestAnimationFrame(animate)
       }
     }
@@ -85,7 +92,7 @@ function HomePageContent() {
     "/saurabh.jpeg",
     "/saurabh.jpeg",
     "/saurabh.jpeg",
-   "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=600&fit=crop&crop=center",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=600&fit=crop&crop=center",
 
     "/images/kwicklingo.png",
     "ajit.jpeg",
@@ -104,8 +111,8 @@ function HomePageContent() {
     "ajit.jpeg",
     "/images/euro.png",
     "/images/kwicklingo.png",
-   
- 
+
+
   ]
 
   return (
@@ -683,6 +690,7 @@ function HomePageContent() {
                         <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
                         <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
                         <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
+
                       </div>
                       <div className="text-cyan-400 font-semibold mb-2">Client Rating</div>
                       <div className="text-white/60 text-sm">
@@ -783,237 +791,255 @@ function HomePageContent() {
           </div>
         </section>
 
-        {/* TESTIMONIALS SECTION */}
-        <section id="testimonials" className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 bg-gradient-to-b from-gray-900 to-black" aria-labelledby="testimonials-heading">
-          <div className="max-w-7xl mx-auto">
-            <header className="text-center mb-20">
-              <motion.h2
-                id="testimonials-heading"
-                className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-              >
-                What Clients Say <span className="bg-gradient-to-r from-cyan-400 to-cyan-500 bg-clip-text text-transparent">About Us</span>
-              </motion.h2>
-              <motion.p
-                className="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                viewport={{ once: true }}
-              >
-                Don't just take our word for it. Here's what our satisfied clients have to say about our work.
-              </motion.p>
-            </header>
+        {/* REVIEWS SECTION */}
+        <section id="reviews" aria-labelledby="reviews-title" className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 bg-gradient-to-b from-gray-900 to-black">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="reviews-title" className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 text-center tracking-tight">
+              What Clients Say About Us
+            </h2>
+            <p className="mt-2 text-lg text-neutral-400 text-center max-w-3xl mx-auto">
+              Don't just take our word for it. Here's what our satisfied clients have to say about our work.
+            </p>
+            <div className="relative -mx-4 mt-16 grid h-[49rem] max-h-[150vh] grid-cols-1 items-start gap-8 overflow-hidden px-4 sm:mt-20 md:grid-cols-2 lg:grid-cols-3">
 
-            {/* 3D Marquee with Client Testimonials */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="mx-auto my-10 max-w-7xl rounded-3xl bg-gray-950/5 p-2 ring-1 ring-neutral-700/10 dark:bg-neutral-800"
-            >
-              <Testimonial3DMarquee testimonials={[
-                {
-                  name: "Alex Thompson",
-                  company: "TechStart Inc.",
-                  quote: "Codyn transformed our digital presence completely. Their team's expertise and dedication are unmatched.",
-                  rating: 5,
-                  avatar: "A",
-                  color: "from-blue-500 to-purple-500"
-                },
-                {
-                  name: "Maria Garcia",
-                  company: "Creative Solutions",
-                  quote: "Outstanding work on our mobile app. The user experience is incredible and our customers love it.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-green-500 to-cyan-500"
-                },
-                {
-                  name: "James Wilson",
-                  company: "Global Enterprises",
-                  quote: "Professional, reliable, and results-driven. They delivered exactly what we needed on time and within budget.",
-                  rating: 5,
-                  avatar: "J",
-                  color: "from-purple-500 to-pink-500"
-                },
-                {
-                  name: "Lisa Chang",
-                  company: "Innovation Labs",
-                  quote: "The SEO results speak for themselves. Our organic traffic increased by 300% in just 6 months.",
-                  rating: 5,
-                  avatar: "L",
-                  color: "from-orange-500 to-red-500"
-                },
-                {
-                  name: "David Kim",
-                  company: "Digital Ventures",
-                  quote: "Exceptional attention to detail and innovative solutions. Codyn exceeded our expectations in every way.",
-                  rating: 5,
-                  avatar: "D",
-                  color: "from-cyan-500 to-blue-500"
-                },
-                {
-                  name: "Sarah Johnson",
-                  company: "TechCorp",
-                  quote: "Working with Codyn was a game-changer. They understood our vision and brought it to life perfectly.",
-                  rating: 5,
-                  avatar: "S",
-                  color: "from-pink-500 to-purple-500"
-                },
-                {
-                  name: "Michael Chen",
-                  company: "StartupHub",
-                  quote: "Fast, efficient, and incredibly talented. Our project was delivered ahead of schedule with outstanding quality.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-yellow-500 to-orange-500"
-                },
-                {
-                  name: "Emily Rodriguez",
-                  company: "InnovateLab",
-                  quote: "The team's creativity and technical expertise are second to none. Highly recommend their services.",
-                  rating: 5,
-                  avatar: "E",
-                  color: "from-indigo-500 to-purple-500"
-                },
-                {
-                  name: "Alex Thompson",
-                  company: "TechStart Inc.",
-                  quote: "Codyn transformed our digital presence completely. Their team's expertise and dedication are unmatched.",
-                  rating: 5,
-                  avatar: "A",
-                  color: "from-blue-500 to-purple-500"
-                },
-                {
-                  name: "Maria Garcia",
-                  company: "Creative Solutions",
-                  quote: "Outstanding work on our mobile app. The user experience is incredible and our customers love it.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-green-500 to-cyan-500"
-                },
-                {
-                  name: "James Wilson",
-                  company: "Global Enterprises",
-                  quote: "Professional, reliable, and results-driven. They delivered exactly what we needed on time and within budget.",
-                  rating: 5,
-                  avatar: "J",
-                  color: "from-purple-500 to-pink-500"
-                },
-                {
-                  name: "Lisa Chang",
-                  company: "Innovation Labs",
-                  quote: "The SEO results speak for themselves. Our organic traffic increased by 300% in just 6 months.",
-                  rating: 5,
-                  avatar: "L",
-                  color: "from-orange-500 to-red-500"
-                },
-                {
-                  name: "David Kim",
-                  company: "Digital Ventures",
-                  quote: "Exceptional attention to detail and innovative solutions. Codyn exceeded our expectations in every way.",
-                  rating: 5,
-                  avatar: "D",
-                  color: "from-cyan-500 to-blue-500"
-                },
-                {
-                  name: "Sarah Johnson",
-                  company: "TechCorp",
-                  quote: "Working with Codyn was a game-changer. They understood our vision and brought it to life perfectly.",
-                  rating: 5,
-                  avatar: "S",
-                  color: "from-pink-500 to-purple-500"
-                },
-                {
-                  name: "Michael Chen",
-                  company: "StartupHub",
-                  quote: "Fast, efficient, and incredibly talented. Our project was delivered ahead of schedule with outstanding quality.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-yellow-500 to-orange-500"
-                },
-                {
-                  name: "Emily Rodriguez",
-                  company: "InnovateLab",
-                  quote: "The team's creativity and technical expertise are second to none. Highly recommend their services.",
-                  rating: 5,
-                  avatar: "E",
-                  color: "from-indigo-500 to-purple-500"
-                },
-                {
-                  name: "Alex Thompson",
-                  company: "TechStart Inc.",
-                  quote: "Codyn transformed our digital presence completely. Their team's expertise and dedication are unmatched.",
-                  rating: 5,
-                  avatar: "A",
-                  color: "from-blue-500 to-purple-500"
-                },
-                {
-                  name: "Maria Garcia",
-                  company: "Creative Solutions",
-                  quote: "Outstanding work on our mobile app. The user experience is incredible and our customers love it.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-green-500 to-cyan-500"
-                },
-                {
-                  name: "James Wilson",
-                  company: "Global Enterprises",
-                  quote: "Professional, reliable, and results-driven. They delivered exactly what we needed on time and within budget.",
-                  rating: 5,
-                  avatar: "J",
-                  color: "from-purple-500 to-pink-500"
-                },
-                {
-                  name: "Lisa Chang",
-                  company: "Innovation Labs",
-                  quote: "The SEO results speak for themselves. Our organic traffic increased by 300% in just 6 months.",
-                  rating: 5,
-                  avatar: "L",
-                  color: "from-orange-500 to-red-500"
-                },
-                {
-                  name: "David Kim",
-                  company: "Digital Ventures",
-                  quote: "Exceptional attention to detail and innovative solutions. Codyn exceeded our expectations in every way.",
-                  rating: 5,
-                  avatar: "D",
-                  color: "from-cyan-500 to-blue-500"
-                },
-                {
-                  name: "Sarah Johnson",
-                  company: "TechCorp",
-                  quote: "Working with Codyn was a game-changer. They understood our vision and brought it to life perfectly.",
-                  rating: 5,
-                  avatar: "S",
-                  color: "from-pink-500 to-purple-500"
-                },
-                {
-                  name: "Michael Chen",
-                  company: "StartupHub",
-                  quote: "Fast, efficient, and incredibly talented. Our project was delivered ahead of schedule with outstanding quality.",
-                  rating: 5,
-                  avatar: "M",
-                  color: "from-yellow-500 to-orange-500"
-                },
-                {
-                  name: "Emily Rodriguez",
-                  company: "InnovateLab",
-                  quote: "The team's creativity and technical expertise are second to none. Highly recommend their services.",
-                  rating: 5,
-                  avatar: "E",
-                  color: "from-indigo-500 to-purple-500"
-                },
-              ]} />
-            </motion.div>
+              {/* COLUMN 1 */}
+              <div className="animate-marquee space-y-8 py-4" style={{ "--marquee-duration": "30000ms" } as React.CSSProperties}>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.1s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          AT
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Alex Thompson</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">CTO at TechFlow</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>The scalability and performance of this platform are unmatched. It has completely transformed how we handle our data infrastructure.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.4s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          SC
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Sarah Chen</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Product Designer</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>I'm blown away by the attention to detail in the UI components. It made building our design system a breeze.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 1 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.7s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          MJ
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Marcus Johnson</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">DevOps Engineer</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Automating our deployment pipeline was a nightmare until we found this. It plays perfectly with our existing stack.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 2 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.9s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          SA
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Sophie Anderson</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Creative Director</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Visually stunning and highly performant. The animation library alone is worth the investment for our agency.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+              </div>
 
+              {/* COLUMN 2 */}
+              <div className="animate-marquee space-y-8 py-4" style={{ "--marquee-duration": "30000ms" } as React.CSSProperties}>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.2s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          MR
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Michael Rodriguez</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Frontend Developer</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>The code quality and documentation are top-notch. Integrating these tools into our workflow saved us weeks of development time.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.5s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          EP
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Emily Parker</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Startup Founder</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>As a non-technical founder, I found the tools incredibly intuitive. We launched our MVP in record time thanks to this library.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 3 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.8s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          OM
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Olivia Martinez</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">UX Researcher</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>The accessibility features right out of the box are impressive. It saves us so much time on compliance auditing.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 4 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "1.0s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          JW
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">James Wright</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Full Stack Lead</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Documentation is gold. We hit a few edge cases, and the solution was already there in the examples. Superb support.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+
+              {/* COLUMN 3 */}
+              <div className="animate-marquee space-y-8 py-4" style={{ "--marquee-duration": "30000ms" } as React.CSSProperties}>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.3s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          DK
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">David Kim</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Senior Engineer</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Finally, a solution that doesn't compromise on flexibility. The customization options are exactly what we needed for our enterprise app.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.6s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          JL
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Jessica Lee</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Marketing Director</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Our conversion rates have skyrocketed since implementing these landing page sections. The design is simply beautiful.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 5 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "0.8s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-teal-500 to-lime-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          RW
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Robert Wilson</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">E-commerce Manager</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Managing our inventory and customer data has never been smoother. The dashboard analytics are a game changer.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+                {/* NEW ADDITION 6 */}
+                <figure className="rounded-3xl bg-transparent p-2 opacity-100" aria-hidden="false" style={{ animationDelay: "1.1s" }}>
+                  <div className="w-full">
+                    <div className="border border-transparent w-full h-auto dark:border-white/[0.1] shadow-lg dark:bg-zinc-900 rounded-2xl p-4 relative bg-zinc-900">
+                      <div className="flex space-x-3">
+                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-pink-600 to-rose-700 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                          AP
+                        </div>
+                        <div className="w-full">
+                          <div className="font-bold text-base text-neutral-200">Anita Patel</div>
+                          <div className="text-sm text-neutral-500 dark:text-neutral-400">Product Owner</div>
+                        </div>
+                      </div>
+                      <div className="text-neutral-300 mt-4 dark:text-white">
+                        <p>Features land faster now. The velocity increase is measurable, and the team loves working with this clean architecture.</p>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+
+            </div>
           </div>
         </section>
+
 
         {/* CTA SECTION */}
         <section
@@ -1028,17 +1054,38 @@ function HomePageContent() {
               viewport={{ once: true }}
               className="mb-8"
             >
-              <TypewriterEffectSmooth
-                words={[
-                  { text: "Ready" },
-                  { text: "to" },
-                  { text: "Build" },
-                  { text: "Something" },
-                  { text: "Extraordinary", className: "text-cyan-400 dark:text-cyan-400" },
-                  { text: "?" }
-                ]}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white px-4"
-              />
+              <div className="flex flex-col items-center sm:hidden">
+                <TypewriterEffectSmooth
+                  words={[
+                    { text: "Ready" },
+                    { text: "to" },
+                    { text: "Build" },
+                  ]}
+                  className="text-3xl font-bold text-white px-4"
+                  cursorClassName="hidden"
+                />
+                <TypewriterEffectSmooth
+                  words={[
+                    { text: "Something" },
+                    { text: "Extraordinary", className: "text-cyan-400 dark:text-cyan-400" },
+                    { text: "?" }
+                  ]}
+                  className="text-3xl font-bold text-white px-4 -mt-8"
+                />
+              </div>
+              <div className="hidden sm:block">
+                <TypewriterEffectSmooth
+                  words={[
+                    { text: "Ready" },
+                    { text: "to" },
+                    { text: "Build" },
+                    { text: "Something" },
+                    { text: "Extraordinary", className: "text-cyan-400 dark:text-cyan-400" },
+                    { text: "?" }
+                  ]}
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white px-4"
+                />
+              </div>
             </motion.div>
 
             <motion.p

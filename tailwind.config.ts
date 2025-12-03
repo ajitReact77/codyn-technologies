@@ -103,6 +103,10 @@ const config: Config = {
           "70%": { opacity: "1" },
           "100%": { transform: "translateY(400px)", opacity: "0" },
         },
+        marquee: {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(calc(-50% - 4rem))" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -111,6 +115,7 @@ const config: Config = {
         float: "float 3s ease-in-out infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         "meteor-effect": "meteor-effect linear infinite",
+        marquee: "marquee var(--marquee-duration) linear infinite",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
