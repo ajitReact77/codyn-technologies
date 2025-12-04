@@ -29,7 +29,14 @@ export default function ContactPage() {
     setSubmitStatus('idle')
 
     try {
-      const response = await fetch('/api/contact', {
+      // Use environment variable for API URL
+      // For local dev: http://localhost:3000/api/contact
+      // For production: https://your-vercel-url.vercel.app/api/contact
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL
+        ? `${process.env.NEXT_PUBLIC_API_URL}/api/contact`
+        : '/api/contact';
+
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +98,7 @@ export default function ContactPage() {
     <div className="bg-black">
       {/* Stars Hero Section */}
       <section className="min-h-[50vh] sm:min-h-[60vh] lg:h-[40rem] w-full rounded-md flex md:items-center md:justify-center bg-black antialiased relative overflow-hidden">
-        <ContactStars 
+        <ContactStars
           title="Get In Touch"
           subtitle="Ready to transform your digital presence? Let's discuss your project and create something amazing together."
         />
@@ -101,14 +108,14 @@ export default function ContactPage() {
       <section id="contact-form" className="py-12 md:py-16 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-slate-900 to-black flex items-center">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
-          <motion.div 
+          <motion.div
             className="absolute top-1/4 right-1/4 w-64 h-64 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, 50, 0],
               y: [0, -30, 0],
               scale: [1, 1.1, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 15,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut"
@@ -119,7 +126,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto relative z-10 w-full">
           <div className="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
             {/* Cyan Contact Form */}
-            <motion.div 
+            <motion.div
               className="backdrop-blur-xl bg-cyan-500/5 border border-cyan-400/20 rounded-3xl p-6 md:p-8 shadow-2xl hover:bg-cyan-500/10 transition-colors"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -244,9 +251,9 @@ export default function ContactPage() {
                       Sending...
                     </div>
                   ) : (
-                    <GlowButton 
-                      variant="cyan" 
-                      size="lg" 
+                    <GlowButton
+                      variant="cyan"
+                      size="lg"
                       showArrow={false}
                       className="w-full justify-center"
                     >
@@ -260,7 +267,7 @@ export default function ContactPage() {
 
             {/* Glass Contact Information */}
             <div className="space-y-6 md:space-y-8">
-              <motion.h2 
+              <motion.h2
                 className="text-xl sm:text-2xl font-bold text-white mb-6 md:mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -298,7 +305,7 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <motion.div 
+              <motion.div
                 className="backdrop-blur-xl bg-cyan-500/5 border border-cyan-400/20 rounded-3xl p-6 shadow-2xl hover:bg-cyan-500/10 transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -337,14 +344,14 @@ export default function ContactPage() {
       <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-black to-slate-900">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
-          <motion.div 
+          <motion.div
             className="absolute top-1/4 left-1/4 w-72 h-72 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, 60, 0],
               y: [0, -40, 0],
               scale: [1, 1.1, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 20,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut"
@@ -354,7 +361,7 @@ export default function ContactPage() {
 
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="text-center mb-12 md:mb-16">
-            <motion.h2 
+            <motion.h2
               className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 md:mb-8"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -409,21 +416,21 @@ export default function ContactPage() {
       <section id="consultation" className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 relative bg-gradient-to-b from-slate-900 to-black">
         {/* Cyan Background Elements */}
         <motion.div className="absolute inset-0" aria-hidden="true">
-          <motion.div 
+          <motion.div
             className="absolute top-1/3 right-1/3 w-80 h-80 bg-cyan-500/10 backdrop-blur-3xl rounded-full border border-cyan-500/20"
-            animate={{ 
+            animate={{
               x: [0, -40, 0],
               y: [0, 30, 0],
               scale: [1, 0.9, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 18,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut"
             }}
           />
         </motion.div>
-        
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <AnimatedText>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 md:mb-8">
@@ -438,9 +445,9 @@ export default function ContactPage() {
           </AnimatedText>
           <AnimatedText delay={0.4}>
             <Link href="https://meetings-na2.hubspot.com/merajsaurabh0000">
-              <GlowButton 
-                variant="cyan" 
-                size="lg" 
+              <GlowButton
+                variant="cyan"
+                size="lg"
                 className="!bg-cyan-500/20 !text-white backdrop-blur-xl border border-cyan-400/30 rounded-2xl font-semibold px-8 py-4 shadow-2xl hover:!bg-cyan-500/30 hover:border-cyan-400/50 transition-all duration-300"
               >
                 Schedule Free Consultation

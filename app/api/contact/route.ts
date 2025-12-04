@@ -1,6 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
+// CORS headers to allow requests from Hostinger domain
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*', // Allow all origins, or specify: 'https://www.codyn.in'
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept',
+}
+
+// Handle OPTIONS request for CORS preflight
+export async function OPTIONS(request: NextRequest) {
+  return new NextResponse(null, {
+    status: 200,
+    headers: corsHeaders,
+  })
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { name, email, company, service, message } = await request.json()
@@ -9,7 +24,7 @@ export async function POST(request: NextRequest) {
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: 'Name, email, and message are required' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       )
     }
 
@@ -25,7 +40,7 @@ export async function POST(request: NextRequest) {
     // Email content
     const mailOptions = {
       from: process.env.EMAIL_USER,
-      to: process.env.CONTACT_EMAIL || 'info@reimaginedyield.com', // Your business email
+      to: process.env.CONTACT_EMAIL || 'merajsaurabh0000@gmail.com', // Your business email
       subject: `New Contact Form Submission from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -80,7 +95,7 @@ export async function POST(request: NextRequest) {
               </ul>
             </div>
             
-            <p>In the meantime, feel free to explore our <a href="${process.env.NEXT_PUBLIC_SITE_URL}/services" style="color: #8b5cf6;">services</a> or check out our <a href="${process.env.NEXT_PUBLIC_SITE_URL}/portfolio" style="color: #8b5cf6;">portfolio</a>.</p>
+            <p>In the meantime, feel free to explore our <a href="https://www.codyn.in/services.html" style="color: #8b5cf6;">services</a> or check out our <a href="https://www.codyn.in/portfolio.html" style="color: #8b5cf6;">portfolio</a>.</p>
             
             <p>Best regards,<br>
             The Codyn Team</p>
@@ -93,13 +108,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       { message: 'Email sent successfully' },
-      { status: 200 }
+      { status: 200, headers: corsHeaders }
     )
   } catch (error) {
     console.error('Error sending email:', error)
     return NextResponse.json(
       { error: 'Failed to send email' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     )
   }
 }
