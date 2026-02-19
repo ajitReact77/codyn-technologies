@@ -12,7 +12,7 @@ interface ContactStarsProps {
 export default function ContactStars({ title, subtitle, className = "" }: ContactStarsProps) {
   return (
     <div className={`h-[40rem] rounded-md bg-black flex flex-col items-center justify-center relative w-full ${className}`}>
-      <h1 className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-20">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-center text-white relative z-20">
         {title === "Get In Touch" ? (
           <>
             Get In <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">Touch</span>

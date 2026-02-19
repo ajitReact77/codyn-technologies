@@ -80,12 +80,12 @@ export default function ContactPage() {
     {
       icon: <Mail className="w-6 h-6" />,
       title: "Email",
-      details: ["merajsaurabh0000@gmail.com", "We reply within 24 hours"],
+      details: ["sales@codyn.in", "We reply within 24 hours"],
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       title: "Office",
-      details: ["Bulandshahr, Uttar Pradesh, India"],
+      details: ["207, Dwarkesh Complex, C.G. Road, Navrangpura,Dist. Ahmedabad, Gujarat, India.", "Branch: Bulandshahr, Uttar Pradesh, India."],
     },
     {
       icon: <Clock className="w-6 h-6" />,

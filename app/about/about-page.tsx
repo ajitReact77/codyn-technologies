@@ -69,7 +69,7 @@ export default function AboutPage() {
   const stats = [
     { number: 5, suffix: "+", label: "Years Experience" },
     { number: 50, suffix: "+", label: "Projects Completed" },
-    { number: 50, suffix: "+", label: "Happy Clients" },
+    { number: 200, suffix: "+", label: "Happy Clients" },
     { number: 100, suffix: "%", label: "Client Satisfaction" },
   ]
 

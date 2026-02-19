@@ -49,23 +49,23 @@ export function Header() {
     >
       {/* Main Navigation */}
       <motion.nav 
-        className={`flex items-center justify-between px-6  relative z-50 transition-all duration-300 ${
+        className={`flex items-center justify-between px-6 py-4  relative z-50 transition-all duration-300 ${
           isScrolled ? "bg-black/95" : "bg-none"
         }`}
       >
         {/* Logo */}
         <Link href="/" className="flex items-center group">
           <motion.div
-            className="relative w-24 md:w-56  "
+            className="relative w-56 h-14 rounded-full "
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
                  <Image 
-                   src="/logo8.png" 
+                   src="/lg.png" 
                    alt="Codyn Logo" 
                    width={94} 
                    height={64} 
-                   className="w-full h-full object-contain "
+                   className="w-full h-full object-contain mix-blend-screen"
                  />
           </motion.div>
         </Link>

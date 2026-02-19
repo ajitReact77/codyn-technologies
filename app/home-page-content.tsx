@@ -2,31 +2,23 @@
 
 import { useState, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
-import Image from "next/image"
+
 import {
-  ArrowRight,
-  Award,
   Smartphone,
-  Globe,
   Search,
   Palette,
   Code,
   BarChart,
-  Star,
   ChevronDown,
   Users,
   Play,
   Zap,
-  Target,
-  Rocket,
   Shield,
   Lightbulb,
   TrendingUp,
   CheckCircle,
-  ArrowUpRight,
   ShoppingCart,
-  Linkedin,
-  Sparkles,
+
 } from "lucide-react"
 import Link from "next/link"
 import { ThreeDMarquee } from "@/components/ui/3d-marquee"
@@ -685,11 +677,21 @@ function HomePageContent() {
                   <div className="bg-gradient-to-br from-gray-900 to-black p-6 sm:p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300">
                     <div className="text-center">
                       <div className="text-4xl font-bold text-white mb-2">
-                        <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
-                        <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
-                        <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
-                        <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
-                        <Star className="w-6 h-6 inline-block text-yellow-400 mr-1" />
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 inline-block text-yellow-400 mr-1">
+                          <path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 inline-block text-yellow-400 mr-1">
+                          <path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 inline-block text-yellow-400 mr-1">
+                          <path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 inline-block text-yellow-400 mr-1">
+                          <path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 inline-block text-yellow-400 mr-1">
+                          <path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
 
                       </div>
                       <div className="text-cyan-400 font-semibold mb-2">Client Rating</div>

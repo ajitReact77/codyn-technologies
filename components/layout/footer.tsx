@@ -30,10 +30,10 @@ export function Footer() {
     {
       title: "Contact Info",
       links: [
-        { name: "merajsaurabh0000@gmail.com", href: "mailto:merajsaurabh0000@gmail.com" },
+        { name: "Office: 207, Dwarkesh Complex, C.G. Road, Navrangpura,Dist. Ahmedabad, Gujarat, India", href: "#" },
+        { name: "Bulandshahr, Uttar Pradesh, India", href: "#" },
+        { name: "sales@codyn.in", href: "mailto:sales@codyn.in" },
         { name: "+91 9915174967", href: "tel:+919915174967" },
-        { name: "Bulandshahr, Uttar Pradesh", href: "#" },
-        { name: "India", href: "#" },
         { name: "Mon-Fri 9AM-6PM IST", href: "#" },
         { name: "We reply within 24 hours", href: "#" },
       ],
@@ -55,11 +55,11 @@ export function Footer() {
               <div className="flex items-center mb-6">
                 <div className="w-48 sm:w-64 md:w-72 relative bg-cyan-500/5 backdrop-blur-xl border border-cyan-400/20 rounded-3xl ">
                   <Image
-                    src="/logo7.png"
+                    src="/l0g.png"
                     alt="Codyn Logo"
                     width={96}
                     height={64}
-                    className="w-full h-full object-contain rounded-2xl"
+                    className="w-full h-full object-cover rounded-2xl"
                   />
                 </div>
               </div>
@@ -134,7 +134,7 @@ export function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-gray-400 text-sm">
-              © 2024 Codyn. All rights reserved. Crafted with ❤️ in India.
+              © 2026 Codyn. All rights reserved. Crafted with ❤️ in India.
             </p>
             <div className="flex space-x-6 text-sm">
               <Link href="/privacy" className="text-gray-400 hover:text-cyan-400 transition-colors">
