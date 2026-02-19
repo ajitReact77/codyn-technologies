@@ -350,7 +350,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
-       <script src="https://kwicklingo.com/api/widget.js?businessId=business_1764014720314_4yaj42knp&apiUrl=https://kwicklingo.com" async></script>
+      <script src="https://www.kwicklingo.com/api/widget.js?businessId=business_1764014720314_4yaj42knp&apiUrl=https://www.kwicklingo.com" async></script>
       </body>
     </html>
   )
