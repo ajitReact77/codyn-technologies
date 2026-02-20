@@ -1048,7 +1048,7 @@ function HomePageContent() {
           className="py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-12 relative overflow-hidden bg-gradient-to-br from-black via-gray-900 to-black"
           aria-labelledby="cta-heading"
         >
-          <div className="max-w-6xl mx-auto text-center relative z-10">
+          <div className="max-w-6xl flex flex-col items-center justify-center text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
