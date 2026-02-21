@@ -7,7 +7,7 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  
+
   // Optimize images for better performance
   images: {
     formats: ['image/webp', 'image/avif'],
@@ -77,20 +77,26 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.luccabot.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
-  
+
   // Enable compression
   compress: true,
-  
+
   // Security improvements
   poweredByHeader: false,
-  
-          // Performance optimizations
-          experimental: {
-            optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
-          },
-  
+
+  // Performance optimizations
+  experimental: {
+    optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
+  },
+
   // Headers for better security and performance
   async headers() {
     return [
