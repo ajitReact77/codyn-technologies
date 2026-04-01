@@ -32,7 +32,7 @@ export function Footer() {
       links: [
         { name: "Office: 207, Dwarkesh Complex, C.G. Road, Navrangpura,Dist. Ahmedabad, Gujarat, India", href: "#" },
         { name: "Bulandshahr, Uttar Pradesh, India", href: "#" },
-        { name: "sales@codyn.in", href: "mailto:sales@codyn.in" },
+        { name: "hello@codyn.in", href: "mailto:hello@codyn.in" },
         { name: "+91 9915174967", href: "tel:+919915174967" },
         { name: "Mon-Fri 9AM-6PM IST", href: "#" },
         { name: "We reply within 24 hours", href: "#" },

@@ -80,7 +80,7 @@ export default function ContactPage() {
     {
       icon: <Mail className="w-6 h-6" />,
       title: "Email",
-      details: ["sales@codyn.in", "We reply within 24 hours"],
+      details: ["hello@codyn.in", "We reply within 24 hours"],
     },
     {
       icon: <MapPin className="w-6 h-6" />,
