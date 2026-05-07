@@ -9,16 +9,7 @@ export const projects = [
         link: "https:/klance.net",
         github: "#",
     },
-    {
-        title: "Finance Traking Bot",
-        category: "Mobile Apps",
-        image: "https://www.luccabot.com/images/hero-1.jpg",
-        description: "Whatsapp Chatbot for Finance Tracking",
-        technologies: ['Python', 'FastAPI', 'Whatsapp API', 'PostgreSQL'],
-        results: ['100% accuracy', "Zero security incidents"],
-        link: "https://luccabot.com",
-        github: "#",
-    },
+
     {
         title: "Visa Booking System",
         category: "Web Development",
@@ -49,16 +40,7 @@ export const projects = [
         link: "https://gectngo.org",
         github: "#",
     },
-    {
-        title: "Chat Widget system",
-        category: "Web Development",
-        image: "/images/kwicklingo.png",
-        description: "Real-time Chat Widget System for Websites and Applications",
-        technologies: ["React Native", "Node.js", 'Agora', 'Firebase',],
-        results: ["99.9% uptime", "Seamless integration", "Highly scalable", "Real-time communication"],
-        link: "https://kwicklingo.com",
-        github: "#",
-    },
+
     {
         title: "Blue City Real Estate Website",
         category: "Real Estate / Property Development",

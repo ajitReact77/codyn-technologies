@@ -24,6 +24,7 @@ export function Footer() {
         { name: "About Us", href: "/about" },
         { name: "Our Team", href: "/about#team" },
         { name: "Portfolio", href: "/portfolio" },
+        { name: "Products", href: "/products" },
         { name: "Contact", href: "/contact" },
       ],
     },

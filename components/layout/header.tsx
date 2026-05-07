@@ -29,6 +29,7 @@ export function Header() {
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Portfolio", href: "/portfolio" },
+    { name: "Products", href: "/products" },
     { name: "Contact", href: "/contact" },
   ]
 
@@ -114,7 +115,7 @@ export function Header() {
             exit={{ opacity: 0, y: -20, scale: 0.9 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            {navItems.map((item) => (
+            {navItems.filter(item => item.name !== "Products").map((item) => (
               <Link
                 key={item.name}
                 href={item.href}

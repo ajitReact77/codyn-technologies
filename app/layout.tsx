@@ -94,9 +94,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    yahoo: "your-yahoo-verification-code",
+    google: "vlMywJNLjoSxyvrk4OW3Sr3LRpl18Zsv-OuTfadq2LY",
   },
     generator: 'v0.app'
 }
@@ -346,7 +344,7 @@ export default function RootLayout({
           },
           sameAs: ["https://www.linkedin.com/in/ajitreact"]
         }) }} />
-        <meta name="google-site-verification" content="vlMywJNLjoSxyvrk4OW3Sr3LRpl18Zsv-OuTfadq2LY" />
+
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
