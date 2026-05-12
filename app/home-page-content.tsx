@@ -237,7 +237,7 @@ function HomePageContent() {
               <h2 id="why-choose-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8">
                 Why Choose{" "}
                 <span className="bg-gradient-to-r from-cyan-400 to-cyan-500 bg-clip-text text-transparent">
-                  Codyn?
+                  Codyn Technologies?
                 </span>
               </h2>
               <p className="text-white/70 text-xl max-w-4xl mx-auto leading-relaxed">

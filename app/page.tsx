@@ -3,7 +3,7 @@ import { PageLayout } from "@/components/layout/page-layout"
 import HomePageContent from "@/app/home-page-content"
 
 export const metadata: Metadata = {
-  title: "Codyn - Premier Digital Agency | Web Development & Digital Marketing",
+  title: "Codyn Technologies - Premier Digital Agency | Web Development & Digital Marketing",
   description:
     "Transform your digital presence with Codyn. Expert web development, mobile apps, UI/UX design, SEO optimization, and digital marketing services. Get a free consultation today!",
   keywords: [

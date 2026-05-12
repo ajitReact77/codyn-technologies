@@ -3,7 +3,7 @@ import { PageLayout } from "@/components/layout/page-layout"
 import AboutPage from "./about-page"
 
 export const metadata: Metadata = {
-  title: "About Us - Meet Saurabh Rajput & Ajit Kushwaha | Codyn Digital Agency",
+  title: "About Us - Meet Saurabh Rajput & Ajit Kushwaha | Codyn Technologies",
   description:
     "Meet the founders of Codyn: Saurabh Rajput (CEO) and Ajit Kushwaha (CTO). Learn about our mission, values, and the experienced team that transforms businesses through innovative digital solutions.",
   keywords: [
@@ -49,12 +49,12 @@ export default function About() {
   const aboutJsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About Codyn Digital Agency",
+    name: "About Codyn Technologies",
     description: "Learn about Codyn's mission, values, and the experienced team led by Saurabh Rajput (CEO) and Ajit Kushwaha (CTO) that transforms businesses through innovative digital solutions.",
     url: "https://codyn.in/about",
     mainEntity: {
       "@type": "Organization",
-      name: "Codyn",
+      name: "Codyn Technologies",
       alternateName: "Codyn Digital Agency",
       url: "https://codyn.in",
       founders: [

@@ -57,7 +57,7 @@ export function Footer() {
                 <div className="w-48 sm:w-64 md:w-72 relative bg-cyan-500/5 backdrop-blur-xl border border-cyan-400/20 rounded-3xl ">
                   <Image
                     src="/l0g.png"
-                    alt="Codyn Logo"
+                    alt="Codyn Technologies Logo"
                     width={96}
                     height={64}
                     className="w-full h-full object-cover rounded-2xl"
@@ -135,7 +135,7 @@ export function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-gray-400 text-sm">
-              © 2026 Codyn. All rights reserved. Crafted with ❤️ in India.
+              © 2026 Codyn Technologies. All rights reserved. Crafted with ❤️ in India.
             </p>
             <div className="flex space-x-6 text-sm">
               <Link href="/privacy" className="text-gray-400 hover:text-cyan-400 transition-colors">

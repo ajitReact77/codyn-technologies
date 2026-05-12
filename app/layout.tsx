@@ -12,8 +12,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Codyn - Premier Digital Agency | Web Development & Digital Marketing",
-    template: "%s | Codyn",
+    default: "Codyn Technologies - Premier Digital Agency | Web Development & Digital Marketing",
+    template: "%s | Codyn Technologies",
   },
   description:
     "Transform your digital presence with Codyn. Expert web development, mobile apps, UI/UX design, SEO optimization, and digital marketing services. Get a free consultation today!",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     "database design",
     "performance optimization",
   ],
-  authors: [{ name: "Codyn" }],
-  creator: "Codyn",
-  publisher: "Codyn",
+  authors: [{ name: "Codyn Technologies" }],
+  creator: "Codyn Technologies",
+  publisher: "Codyn Technologies",
   formatDetection: {
     email: false,
     address: false,
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://codyn.in"),
   openGraph: {
-    title: "Codyn - Transform Your Digital Presence",
+    title: "Codyn Technologies - Transform Your Digital Presence",
     description:
       "Expert web development, mobile apps, UI/UX design, SEO optimization, and digital marketing services. Get a free consultation today!",
     url: "https://codyn.in",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Codyn - Transform Your Digital Presence",
+    title: "Codyn Technologies - Transform Your Digital Presence",
     description: "Expert web development, mobile apps, UI/UX design, SEO optimization, and digital marketing services.",
     images: ["/twitter-image.jpg"],
     creator: "@codyn",
@@ -102,8 +102,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Codyn",
-  alternateName: "Codyn Digital Agency",
+  name: "Codyn Technologies",
+  alternateName: ["Codyn", "Codyn Digital Agency"],
   url: "https://codyn.in",
   logo: "https://codyn.in/logo.png",
   image: "https://codyn.in/og-image.jpg",
